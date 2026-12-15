@@ -7,1538 +7,551 @@
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#101010">
 <title>PixelT</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Courgette&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  color-scheme:dark;
-  --bg:#101010;
-  --surface:#181818;
-  --surface2:#222;
-  --border:#303030;
-  --text:#f5f5f5;
-  --muted:#929292;
-  --button:#f5f5f5;
-  --button-text:#111;
-}
-
-:root[data-theme="light"] {
-  color-scheme:light;
-  --bg:#f5f5f5;
-  --surface:#fff;
-  --surface2:#eee;
-  --border:#ddd;
-  --text:#171717;
-  --muted:#777;
-  --button:#171717;
-  --button-text:#fff;
-}
-
+:root{color-scheme:dark;--bg:#101010;--surface:#181818;--surface2:#222;--border:#303030;--text:#f5f5f5;--muted:#929292;--button:#f5f5f5;--button-text:#111}
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f5f5;--surface:#fff;--surface2:#eee;--border:#ddd;--text:#171717;--muted:#777;--button:#171717;--button-text:#fff}
 *{box-sizing:border-box}
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-  font-size:14px;
-}
-
-button,input{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-
-svg {
-  width:18px;
-  height:18px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  flex-shrink:0;
-}
-
-.app {
-  max-width:850px;
-  margin:auto;
-  padding:0 25px 40px;
-}
-
-header {
-  height:72px;
-  display:flex;
-  align-items:center;
-  border-bottom:1px solid var(--border);
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  margin-right:auto;
-  font-size:19px;
-  font-weight:800;
-  letter-spacing:-.7px;
-}
-
-.brand-mark {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:40px;
-  height:40px;
-  border-radius:12px;
-  background:var(--button);
-  color:var(--button-text);
-}
-
-.brand-mark-text {
-  font-family:"Courgette",cursive;
-  font-size:23px;
-  font-weight:400;
-  line-height:1;
-  letter-spacing:-1px;
-}
-
-.icon-button {
-  width:40px;
-  height:40px;
-  display:grid;
-  place-items:center;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:10px;
-  color:var(--text);
-}
-
-.layout {
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:25px;
-  padding-top:27px;
-}
-
-.main{min-width:0}
-
+body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.app{max-width:850px;margin:auto;padding:0 25px 40px}
+header{height:72px;display:flex;align-items:center;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;font-size:19px;font-weight:800;letter-spacing:-.7px}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--button);color:var(--button-text)}
+.brand-mark-text{font-family:Courgette,cursive;font-size:23px}
+.icon-button{width:40px;height:40px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--text)}
+.layout{padding-top:27px}
 .intro{padding:5px 0 23px}
-
-.eyebrow {
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
-  color:var(--muted);
-}
-
-h1 {
-  font-size:clamp(28px,4vw,39px);
-  letter-spacing:-1.8px;
-  margin:9px 0;
-}
-
-.intro p {
-  color:var(--muted);
-  line-height:1.7;
-  margin:0;
-}
-
-.panel {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:15px;
-  overflow:hidden;
-}
-
-.panel-heading {
-  padding:19px;
-  border-bottom:1px solid var(--border);
-}
-
-.panel-heading h2 {
-  font-size:15px;
-  margin:0 0 5px;
-}
-
-.panel-heading p {
-  font-size:11px;
-  color:var(--muted);
-  margin:0;
-}
-
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--muted)}
+h1{font-size:clamp(28px,4vw,39px);letter-spacing:-1.8px;margin:9px 0}
+.intro p{color:var(--muted);line-height:1.7;margin:0}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden}
+.panel-heading{padding:19px;border-bottom:1px solid var(--border)}
+.panel-heading h2{font-size:15px;margin:0 0 5px}
+.panel-heading p{font-size:11px;color:var(--muted);margin:0}
 .panel-body{padding:19px}
-
-.mode-switch,.source-switch {
-  display:flex;
-  gap:5px;
-  padding:4px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:var(--bg);
-}
-
-.mode-switch{margin-bottom:15px}
-.source-switch{margin-bottom:17px}
-
-.mode-switch button,.source-switch button {
-  flex:1;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  padding:10px;
-  border:0;
-  border-radius:7px;
-  background:transparent;
-  color:var(--muted);
-  font-size:12px;
-  font-weight:700;
-}
-
-.mode-switch button.active,
-.source-switch button.active {
-  background:var(--surface2);
-  color:var(--text);
-}
-
-.field-label {
-  display:block;
-  margin-bottom:9px;
-  color:var(--muted);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.8px;
-}
-
-.dropzone {
-  min-height:190px;
-  padding:20px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  border:1px dashed #666;
-  border-radius:12px;
-  background:var(--bg);
-  transition:.2s;
-}
-
-.dropzone.drag {
-  border-color:var(--text);
-  background:var(--surface2);
-}
-
-.drop-icon {
-  width:45px;
-  height:45px;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:var(--surface2);
-  margin-bottom:12px;
-}
-
-.dropzone strong{font-size:13px}
-
-.dropzone p {
-  font-size:11px;
-  color:var(--muted);
-  margin:7px 0 14px;
-}
-
-.primary,.secondary {
-  min-height:42px;
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  padding:0 16px;
-  border-radius:9px;
-  font-size:12px;
-  font-weight:750;
-  transition:.15s;
-}
-
-.primary {
-  background:var(--button);
-  color:var(--button-text);
-  border:1px solid var(--button);
-}
-
-.secondary {
-  background:var(--surface2);
-  color:var(--text);
-  border:1px solid var(--border);
-}
-
+.mode-switch,.source-switch{display:flex;gap:5px;padding:4px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+.mode-switch{margin-bottom:15px}.source-switch{margin-bottom:17px}
+.mode-switch button,.source-switch button{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;padding:10px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:12px;font-weight:700}
+.mode-switch button.active,.source-switch button.active{background:var(--surface2);color:var(--text)}
+.field-label{display:block;margin-bottom:9px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.8px}
+.dropzone{min-height:190px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed #666;border-radius:12px;background:var(--bg);transition:.2s}
+.dropzone.drag{border-color:var(--text);background:var(--surface2)}
+.drop-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:12px;background:var(--surface2);margin-bottom:12px}
+.dropzone strong{font-size:13px}.dropzone p{font-size:11px;color:var(--muted);margin:7px 0 14px}
+.primary,.secondary{min-height:42px;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:0 16px;border-radius:9px;font-size:12px;font-weight:750;transition:.15s}
+.primary{background:var(--button);color:var(--button-text);border:1px solid var(--button)}
+.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
 .primary:hover,.secondary:hover{opacity:.8}
-
-.url-input {
-  width:100%;
-  height:46px;
-  padding:0 13px;
-  background:var(--bg);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:9px;
-  outline:none;
-}
-
+.url-input{width:100%;height:46px;padding:0 13px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;outline:none}
 .url-input:focus{border-color:var(--text)}
-
-.url-help {
-  font-size:10px;
-  color:var(--muted);
-  margin-top:8px;
-}
-
-.convert-button {
-  width:100%;
-  margin-top:17px;
-  min-height:46px;
-}
-
-.file-info {
-  display:none;
-  align-items:center;
-  gap:10px;
-  margin-top:12px;
-  padding:11px;
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:9px;
-}
-
-.file-info.show{display:flex}
-
-.file-info-content {
-  min-width:0;
-  flex:1;
-}
-
-.file-info-content strong {
-  display:block;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-  font-size:12px;
-}
-
-.file-info-content span {
-  font-size:10px;
-  color:var(--muted);
-}
-
-.remove-file {
-  background:none;
-  border:0;
-  color:var(--muted);
-}
-
-.status {
-  display:none;
-  align-items:flex-start;
-  gap:9px;
-  margin-top:13px;
-  padding:11px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.6;
-  overflow-wrap:anywhere;
-}
-
-.status.show{display:flex}
-
-.status-dot {
-  width:7px;
-  height:7px;
-  margin-top:5px;
-  border-radius:50%;
-  background:currentColor;
-  flex-shrink:0;
-}
-
-.status.error{color:#e07878}
-.status.success{color:#8acb9b}
-
-/* PROCESSING SCREEN */
-
-.processing {
-  display:none;
-  min-height:300px;
-  padding:35px 20px;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-}
-
+.url-help{font-size:10px;color:var(--muted);margin-top:8px}
+.convert-button{width:100%;margin-top:17px;min-height:46px}
+.file-info{display:none;align-items:center;gap:10px;margin-top:12px;padding:11px;background:var(--surface2);border:1px solid var(--border);border-radius:9px}
+.file-info.show{display:flex}.file-info-content{min-width:0;flex:1}
+.file-info-content strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.file-info-content span{font-size:10px;color:var(--muted)}
+.remove-file{background:none;border:0;color:var(--muted)}
+.status{display:none;align-items:flex-start;gap:9px;margin-top:13px;padding:11px;border:1px solid var(--border);border-radius:9px;color:var(--muted);font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.status.show{display:flex}.status-dot{width:7px;height:7px;margin-top:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+.status.error{color:#e07878}.status.success{color:#8acb9b}
+.processing{display:none;min-height:300px;padding:35px 20px;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .processing.show{display:flex}
-
-.processing-icon {
-  width:52px;
-  height:52px;
-  display:grid;
-  place-items:center;
-  border:1px solid var(--border);
-  border-radius:15px;
-  margin-bottom:18px;
-}
-
-.processing-icon svg {
-  width:24px;
-  height:24px;
-}
-
-.processing h3 {
-  font-size:15px;
-  margin:0 0 7px;
-}
-
-.processing p {
-  font-size:11px;
-  color:var(--muted);
-  margin:0 0 23px;
-}
-
-.progress-wrap {
-  width:100%;
-  max-width:340px;
-}
-
-.progress-info {
-  display:flex;
-  justify-content:space-between;
-  font-size:10px;
-  color:var(--muted);
-  margin-bottom:9px;
-}
-
-.progress-track {
-  width:100%;
-  height:6px;
-  background:var(--surface2);
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.progress-bar {
-  width:0%;
-  height:100%;
-  background:var(--text);
-  border-radius:20px;
-  transition:width .08s linear;
-  will-change:width;
-}
-
-.progress-bar.indeterminate {
-  width:35%;
-  animation:indeterminate 1.3s ease-in-out infinite;
-}
-
-@keyframes indeterminate {
-  0%{transform:translateX(-110%)}
-  100%{transform:translateX(310%)}
-}
-
-/* RESULT SCREEN */
-
-.result-screen{display:none}
-.result-screen.show{display:block}
-
-.result-header {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:17px 19px;
-  border-bottom:1px solid var(--border);
-}
-
-.success-icon {
-  width:34px;
-  height:34px;
-  display:grid;
-  place-items:center;
-  background:var(--surface2);
-  border-radius:9px;
-}
-
+.processing-icon{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--border);border-radius:15px;margin-bottom:18px}
+.processing-icon svg{width:24px;height:24px}
+.processing h3{font-size:15px;margin:0 0 7px}
+.processing p{font-size:11px;color:var(--muted);margin:0 0 23px}
+.progress-wrap{width:100%;max-width:340px}
+.progress-info{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:9px}
+.progress-track{width:100%;height:6px;background:var(--surface2);border-radius:20px;overflow:hidden}
+.progress-bar{width:0;height:100%;background:var(--text);border-radius:20px;transition:width .08s linear}
+.result-screen{display:none}.result-screen.show{display:block}
+.result-header{display:flex;align-items:center;gap:12px;padding:17px 19px;border-bottom:1px solid var(--border)}
+.success-icon{width:34px;height:34px;display:grid;place-items:center;background:var(--surface2);border-radius:9px}
 .result-header div:nth-child(2){flex:1}
-
-.result-header strong {
-  display:block;
-  font-size:13px;
-}
-
-.result-header span {
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  margin-top:4px;
-}
-
-.result-preview {
-  min-height:240px;
-  padding:18px;
-  display:grid;
-  place-items:center;
-  background:var(--bg);
-  overflow:hidden;
-}
-
-.result-preview img,.result-preview video {
-  display:block;
-  max-width:100%;
-  max-height:450px;
-  object-fit:contain;
-  border-radius:8px;
-}
-
-.result-preview pre {
-  max-width:100%;
-  max-height:450px;
-  overflow:auto;
-  padding:15px;
-  border-radius:8px;
-  background:#080808;
-  color:#eee;
-  font:10px/1.3 monospace;
-  white-space:pre;
-}
-
-.result-actions {
-  display:flex;
-  gap:9px;
-  padding:15px 18px;
-  border-top:1px solid var(--border);
-}
-
+.result-header strong{display:block;font-size:13px}
+.result-header span{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.result-preview{min-height:240px;padding:18px;display:grid;place-items:center;background:var(--bg);overflow:hidden}
+.result-preview img,.result-preview video{display:block;max-width:100%;max-height:450px;object-fit:contain;border-radius:8px}
+.result-preview pre{max-width:100%;max-height:450px;overflow:auto;padding:15px;border-radius:8px;background:#080808;color:#eee;font:10px/1.3 monospace;white-space:pre}
+.result-actions{display:flex;gap:9px;padding:15px 18px;border-top:1px solid var(--border)}
 .result-actions button{flex:1}
-
-/* FOOTER */
-
-.footer {
-  padding:28px 0 10px;
-  text-align:center;
-}
-
-.developer-wrap {
-  display:flex;
-  justify-content:center;
-  margin-bottom:13px;
-}
-
-.developer-button {
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:9px 13px;
-  border:1px solid var(--border);
-  border-radius:30px;
-  background:var(--surface);
-  color:var(--muted);
-  text-decoration:none;
-  font-size:11px;
-  font-weight:600;
-  transition:.2s;
-}
-
-.developer-button:hover {
-  color:var(--text);
-  background:var(--surface2);
-}
-
-.developer-button svg {
-  width:13px;
-  height:13px;
-}
-
-.license {
-  color:var(--muted);
-  font-size:10px;
-}
-
+.footer{padding:28px 0 10px;text-align:center}
+.developer-wrap{display:flex;justify-content:center;margin-bottom:13px}
+.developer-button{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid var(--border);border-radius:30px;background:var(--surface);color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;transition:.2s}
+.developer-button:hover{color:var(--text);background:var(--surface2)}
+.developer-button svg{width:13px;height:13px}
+.license{color:var(--muted);font-size:10px}
 .hidden{display:none!important}
-
-@media(max-width:700px) {
-  .app{padding:0 14px 30px}
-  .layout{gap:17px;padding-top:18px}
-  .intro{padding:3px 0 18px}
-  .panel-body{padding:15px}
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto!important;
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
-}
+@media(max-width:700px){.app{padding:0 14px 30px}.layout{padding-top:18px}.intro{padding:3px 0 18px}.panel-body{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <header>
-  <div class="brand">
-    <div class="brand-mark">
-      <span class="brand-mark-text" aria-hidden="true">&lt;T&gt;</span>
-    </div>
-    PixelT
-  </div>
-
-  <button class="icon-button" id="themeButton" aria-label="Ganti tema">
-    <svg viewBox="0 0 24 24">
-      <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.8 8.5 8.5 0 1 0 20.5 14.5Z"/>
-    </svg>
-  </button>
+ <div class="brand"><div class="brand-mark"><span class="brand-mark-text" aria-hidden="true">&lt;T&gt;</span></div>PixelT</div>
+ <button class="icon-button" id="themeButton" aria-label="Ganti tema"><svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.8 8.5 8.5 0 1 0 20.5 14.5Z"/></svg></button>
 </header>
-
 <div class="layout">
-<main class="main">
-
-<section class="intro">
-  <div class="eyebrow">PIXELT STUDIO</div>
-  <h1>Turn media into ASCII.</h1>
-  <p>Convert your photos and videos into ASCII art.</p>
-</section>
-
+<main>
+<section class="intro"><div class="eyebrow">PIXELT STUDIO</div><h1>Turn media into ASCII.</h1><p>Convert your photos and videos into ASCII art.</p></section>
 <section class="panel" id="formScreen">
-
-  <div class="panel-heading">
-    <h2 id="toolTitle">Photo to ASCII</h2>
-    <p>Pilih file dari perangkat atau masukkan URL media.</p>
+ <div class="panel-heading"><h2 id="toolTitle">Photo to ASCII</h2><p>Pilih file dari perangkat atau masukkan URL media.</p></div>
+ <div class="panel-body">
+  <div class="mode-switch"><button class="active" data-mode="photo" type="button">Photo</button><button data-mode="video" type="button">Video</button></div>
+  <div class="source-switch"><button class="active" data-source="upload" type="button">Upload file</button><button data-source="url" type="button">Paste URL</button></div>
+  <div id="uploadPane">
+   <label class="field-label">UPLOAD FROM DEVICE</label>
+   <div class="dropzone" id="dropzone">
+    <div class="drop-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></div>
+    <strong id="dropTitle">Choose an image to upload</strong>
+    <p id="dropDescription">JPG, PNG, WEBP · Max 100 MB</p>
+    <button class="secondary" id="browseButton" type="button">Browse files</button>
+    <input class="hidden" type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+   </div>
+   <div class="file-info" id="fileInfo"><div class="file-info-content"><strong id="fileName"></strong><span id="fileSize"></span></div><button class="remove-file" id="removeFile" type="button">Remove</button></div>
   </div>
-
-  <div class="panel-body">
-
-    <div class="mode-switch">
-      <button class="active" data-mode="photo" type="button">Photo</button>
-      <button data-mode="video" type="button">Video</button>
-    </div>
-
-    <div class="source-switch">
-      <button class="active" data-source="upload" type="button">Upload file</button>
-      <button data-source="url" type="button">Paste URL</button>
-    </div>
-
-    <div id="uploadPane">
-      <label class="field-label">UPLOAD FROM DEVICE</label>
-
-      <div class="dropzone" id="dropzone">
-        <div class="drop-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 16V4m-5 5 5-5 5 5"/>
-            <path d="M4 16v4h16v-4"/>
-          </svg>
-        </div>
-
-        <strong id="dropTitle">Choose an image to upload</strong>
-        <p id="dropDescription">JPG, PNG, WEBP · Max 100 MB</p>
-
-        <button class="secondary" id="browseButton" type="button">
-          Browse files
-        </button>
-
-        <input class="hidden" type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
-      </div>
-
-      <div class="file-info" id="fileInfo">
-        <div class="file-info-content">
-          <strong id="fileName"></strong>
-          <span id="fileSize"></span>
-        </div>
-        <button class="remove-file" id="removeFile" type="button">Remove</button>
-      </div>
-    </div>
-
-    <div id="urlPane" class="hidden">
-      <label class="field-label" for="mediaUrl">MEDIA URL</label>
-      <input class="url-input" id="mediaUrl" type="url" placeholder="https://example.com/image.jpg">
-      <p class="url-help">Masukkan URL langsung menuju file media.</p>
-    </div>
-
-    <button class="primary convert-button" id="convertButton" type="button">
-      <svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg>
-      Convert to ASCII
-    </button>
-
-    <div class="status" id="status" role="status" aria-live="polite">
-      <span class="status-dot"></span>
-      <span id="statusText"></span>
-    </div>
-  </div>
+  <div id="urlPane" class="hidden"><label class="field-label" for="mediaUrl">MEDIA URL</label><input class="url-input" id="mediaUrl" type="url" placeholder="https://example.com/image.jpg"><p class="url-help">Masukkan URL langsung menuju file media.</p></div>
+  <button class="primary convert-button" id="convertButton" type="button"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg>Convert to ASCII</button>
+  <div class="status" id="status" role="status" aria-live="polite"><span class="status-dot"></span><span id="statusText"></span></div>
+ </div>
 </section>
-
 <section class="panel processing" id="processingScreen">
-  <div class="processing-icon">
-    <svg viewBox="0 0 24 24">
-      <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/>
-    </svg>
-  </div>
-
-  <h3 id="processingTitle">Uploading your file</h3>
-  <p id="processingDescription">Please wait while we process your media.</p>
-
-  <div class="progress-wrap">
-    <div class="progress-info">
-      <span id="progressLabel">Uploading</span>
-      <span id="progressPercent">0%</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
-  </div>
+ <div class="processing-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg></div>
+ <h3 id="processingTitle">Preparing your file</h3><p id="processingDescription">Please wait while we process your media.</p>
+ <div class="progress-wrap"><div class="progress-info"><span id="progressLabel">Preparing</span><span id="progressPercent">0%</span></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div></div>
 </section>
-
 <section class="panel result-screen" id="resultScreen">
-
-  <div class="result-header">
-    <div class="success-icon">
-      <svg viewBox="0 0 24 24">
-        <path d="m5 12 5 5L20 7"/>
-      </svg>
-    </div>
-
-    <div>
-      <strong>Conversion complete</strong>
-      <span>Your ASCII result is ready.</span>
-    </div>
-  </div>
-
-  <div class="result-preview" id="resultPreview"></div>
-
-  <div class="result-actions">
-    <button class="primary" id="downloadButton" type="button">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 3v12m-5-5 5 5 5-5"/>
-        <path d="M4 20h16"/>
-      </svg>
-      Download
-    </button>
-
-    <button class="secondary" id="resetButton" type="button">
-      <svg viewBox="0 0 24 24">
-        <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13"/>
-      </svg>
-      Reset
-    </button>
-  </div>
+ <div class="result-header"><div class="success-icon"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></div><div><strong>Conversion complete</strong><span>Your ASCII result is ready.</span></div></div>
+ <div class="result-preview" id="resultPreview"></div>
+ <div class="result-actions"><button class="primary" id="downloadButton" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 20h16"/></svg>Download</button><button class="secondary" id="resetButton" type="button">Reset</button></div>
 </section>
-
 <footer class="footer">
-  <div class="developer-wrap">
-    <a
-      class="developer-button"
-      href="https://www.instagram.com/tmzxz_/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Developer
-      <span>|</span>
-      @tmzxz_
-
-      <svg viewBox="0 0 24 24">
-        <path d="M14 4h6v6"/>
-        <path d="M20 4 10 14"/>
-        <path d="M18 13v6H5V6h6"/>
-      </svg>
-    </a>
-  </div>
-
-  <div class="license">
-    PixelT · Media conversion tools
-  </div>
+ <div class="developer-wrap"><a class="developer-button" href="https://www.instagram.com/tmzxz_/" target="_blank" rel="noopener noreferrer">Developer <span>|</span> @tmzxz_ <svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v6H5V6h6"/></svg></a></div>
+ <div class="license">PixelT · Media conversion tools</div>
 </footer>
-
 </main>
 </div>
 </div>
-
-<script>
-(() => {
+<script type="module">
 "use strict";
 
-const UPLOAD_API = "https://clooud.my.id/uploder/";
-const PHOTO_API = "https://api.nexadev.my.id/api/pngtoascli/";
-const VIDEO_API = "https://api.nexadev.my.id/api/toascli/";
+const UPLOAD_API="https://clooud.my.id/uploder/";
+const PHOTO_API="https://api.nexadev.my.id/api/pngtoascli/";
+const VIDEO_API="https://api.nexadev.my.id/api/toascli/";
+const MAX_IMAGE_SIZE=100*1024*1024;
+const MAX_VIDEO_INPUT_SIZE=500*1024*1024;
+const $=id=>document.getElementById(id);
 
-const MAX_UPLOAD_SIZE = 100 * 1024 * 1024;
-const MAX_VIDEO_INPUT_SIZE = 500 * 1024 * 1024;
-
-const $ = id => document.getElementById(id);
-
-const state = {
-  mode:"photo",
-  source:"upload",
-  file:null,
-  resultBlob:null,
-  resultUrl:null,
-  resultName:"pixelt-result",
-  progressFrame:null,
-  progressStartedAt:0
+const state={
+ mode:"photo",source:"upload",file:null,
+ resultBlob:null,resultUrl:null,resultName:"pixelt-result",
+ ffmpeg:null,ffmpegLoading:null
 };
 
-const fileInput = $("fileInput");
+const fileInput=$("fileInput");
 
-function setStatus(message,type="") {
-  const status = $("status");
+function setStatus(message,type=""){
+ const el=$("status");
+ el.className="status";
+ $("statusText").textContent=message||"";
+ if(message){el.classList.add("show");if(type)el.classList.add(type)}
+}
 
-  status.className = "status";
+function showScreen(screen){
+ $("formScreen").style.display=screen==="form"?"block":"none";
+ $("processingScreen").classList.toggle("show",screen==="loading");
+ $("resultScreen").classList.toggle("show",screen==="result");
+}
 
-  if(!message) {
-    $("statusText").textContent = "";
+function setProgress(percent,label,description){
+ $("progressBar").style.width=Math.max(0,Math.min(100,percent))+"%";
+ $("progressPercent").textContent=Math.round(percent)+"%";
+ $("progressLabel").textContent=label;
+ $("processingTitle").textContent=label;
+ $("processingDescription").textContent=description;
+}
+
+function revokeResult(){
+ if(state.resultUrl)URL.revokeObjectURL(state.resultUrl);
+ state.resultUrl=null;
+ state.resultBlob=null;
+}
+
+function clearFile(){
+ state.file=null;
+ fileInput.value="";
+ $("fileInfo").classList.remove("show");
+}
+
+function resetAll(){
+ revokeResult();
+ clearFile();
+ $("mediaUrl").value="";
+ $("resultPreview").replaceChildren();
+ showScreen("form");
+ setStatus("");
+ setProgress(0,"Preparing","Please wait.");
+}
+
+function formatSize(bytes){
+ return bytes<1048576?(bytes/1024).toFixed(0)+" KB":(bytes/1048576).toFixed(2)+" MB";
+}
+
+function setMode(mode){
+ state.mode=mode;
+ resetAll();
+ $("toolTitle").textContent=mode==="photo"?"Photo to ASCII":"Video to ASCII";
+ $("dropTitle").textContent=mode==="photo"?"Choose an image to upload":"Choose an MP4 video to upload";
+ $("dropDescription").textContent=mode==="photo"?"JPG, PNG, WEBP · Max 100 MB":"MP4 only · Max 500 MB before compression";
+ fileInput.accept=mode==="photo"?".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp":".mp4,video/mp4";
+ $("mediaUrl").placeholder=mode==="photo"?"https://example.com/image.jpg":"https://example.com/video.mp4";
+ document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+}
+
+function setSource(source){
+ state.source=source;
+ $("uploadPane").classList.toggle("hidden",source!=="upload");
+ $("urlPane").classList.toggle("hidden",source!=="url");
+ document.querySelectorAll("[data-source]").forEach(b=>b.classList.toggle("active",b.dataset.source===source));
+ setStatus("");
+}
+
+function extOf(name){return String(name||"").split(".").pop().toLowerCase()}
+
+function validateFile(file){
+ if(!file)throw Error("Pilih file terlebih dahulu.");
+ const ext=extOf(file.name);
+ if(state.mode==="photo"){
+  if(file.size>MAX_IMAGE_SIZE)throw Error("Ukuran gambar maksimal 100 MB.");
+  if(!["jpg","jpeg","png","webp"].includes(ext))throw Error("Format gambar yang didukung: JPG, JPEG, PNG, dan WebP.");
+ }else{
+  if(file.size>MAX_VIDEO_INPUT_SIZE)throw Error("Ukuran video awal maksimal 500 MB.");
+  if(ext!=="mp4"||!(file.type==="video/mp4"||file.type===""||file.type==="application/mp4"))throw Error("Video upload hanya menerima file MP4.");
+ }
+}
+
+function selectFile(file){
+ try{
+  validateFile(file);
+  state.file=file;
+  $("fileName").textContent=file.name;
+  $("fileSize").textContent=formatSize(file.size);
+  $("fileInfo").classList.add("show");
+  setStatus("File siap diproses.","success");
+ }catch(e){
+  clearFile();
+  setStatus(e.message,"error");
+ }
+}
+
+function getServerError(data){
+ const values=[
+  data?.errors?.[0]?.error,data?.errors?.[0]?.message,
+  data?.message,data?.error,data?.msg,data?.detail,data?.reason,
+  data?.data?.message,data?.data?.error
+ ];
+ for(const v of values)if(typeof v==="string"&&v.trim())return v;
+ try{return JSON.stringify(data).slice(0,500)}catch{return"Server tidak memberikan keterangan."}
+}
+
+function extractUploadUrl(data){
+ const values=[
+  data?.files?.[0]?.url,data?.files?.[0]?.link,
+  data?.files?.[0]?.download_url,data?.files?.[0]?.downloadUrl,
+  data?.files?.[0]?.src,data?.data?.files?.[0]?.url,
+  data?.data?.files?.[0]?.link,data?.data?.url,data?.data?.link,
+  data?.file?.url,data?.result?.url,data?.url,data?.link
+ ];
+ for(const value of values){
+  if(typeof value!=="string")continue;
+  try{
+   const u=new URL(value);
+   if(["http:","https:"].includes(u.protocol))return u.href;
+  }catch{}
+ }
+ return null;
+}
+
+/* FFmpeg menghasilkan MP4 H.264/AAC sungguhan, bukan sekadar rename WebM. */
+async function loadFFmpeg(){
+ if(state.ffmpeg)return state.ffmpeg;
+ if(state.ffmpegLoading)return state.ffmpegLoading;
+
+ state.ffmpegLoading=(async()=>{
+  setProgress(2,"Loading video compressor","Mengunduh mesin kompresi video. Proses pertama mungkin agak lama.");
+
+  const {FFmpeg}=await import("https://esm.sh/@ffmpeg/ffmpeg@0.12.10");
+  const {toBlobURL}=await import("https://esm.sh/@ffmpeg/util@0.12.2");
+  const ffmpeg=new FFmpeg();
+
+  ffmpeg.on("progress",({progress})=>{
+   const p=Math.max(2,Math.min(94,2+progress*92));
+   setProgress(p,"Compressing MP4","Mengompres video menjadi MP4 agar ukuran lebih kecil...");
+  });
+
+  const base="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
+  const coreURL=await toBlobURL(base+"/ffmpeg-core.js","text/javascript");
+  const wasmURL=await toBlobURL(base+"/ffmpeg-core.wasm","application/wasm");
+
+  await ffmpeg.load({coreURL,wasmURL});
+  state.ffmpeg=ffmpeg;
+  return ffmpeg;
+ })().catch(e=>{
+  state.ffmpegLoading=null;
+  throw Error("Mesin kompresi gagal dimuat. Periksa koneksi internet lalu coba lagi. Detail: "+e.message);
+ });
+
+ return state.ffmpegLoading;
+}
+
+async function compressMp4(file){
+ const ffmpeg=await loadFFmpeg();
+ setProgress(5,"Preparing video","Menyiapkan file untuk dikompres.");
+
+ const inputName="input.mp4";
+ const outputName="pixelt-compressed.mp4";
+ const bytes=new Uint8Array(await file.arrayBuffer());
+
+ await ffmpeg.writeFile(inputName,bytes);
+ setProgress(8,"Compressing MP4","Kompresi MP4 sedang berjalan. Jangan tutup halaman.");
+
+ const code=await ffmpeg.exec([
+  "-i",inputName,
+  "-vf","scale='min(640,iw)':-2",
+  "-c:v","libx264",
+  "-preset","ultrafast",
+  "-crf","30",
+  "-pix_fmt","yuv420p",
+  "-c:a","aac",
+  "-b:a","64k",
+  "-movflags","+faststart",
+  "-y",outputName
+ ]);
+
+ if(code!==0)throw Error("FFmpeg gagal mengompres video.");
+
+ const output=await ffmpeg.readFile(outputName);
+ const compressed=new File([output],"pixelt-compressed.mp4",{type:"video/mp4"});
+
+ try{
+  await ffmpeg.deleteFile(inputName);
+  await ffmpeg.deleteFile(outputName);
+ }catch{}
+
+ if(!compressed.size)throw Error("Hasil kompresi kosong.");
+
+ if(compressed.size>=file.size){
+  setStatus("Kompresi tidak mengurangi ukuran file. File asli akan dicoba diunggah.","");
+  return file;
+ }
+ return compressed;
+}
+
+function uploadFile(file){
+ return new Promise((resolve,reject)=>{
+  const xhr=new XMLHttpRequest();
+  const form=new FormData();
+
+  form.append("files[]",file,file.name);
+  xhr.open("POST",UPLOAD_API,true);
+  xhr.timeout=180000;
+
+  xhr.upload.onprogress=e=>{
+   if(e.lengthComputable){
+    const p=95*(e.loaded/e.total);
+    setProgress(p,"Uploading your file","Mengirim "+formatSize(file.size)+" ke server uploader...");
+   }
+  };
+
+  xhr.onload=()=>{
+   let data;
+   try{data=JSON.parse(xhr.responseText)}
+   catch{
+    reject(Error("Respons uploader bukan JSON. HTTP "+xhr.status));
     return;
-  }
+   }
 
-  status.classList.add("show");
+   if(xhr.status<200||xhr.status>=300){
+    reject(Error("Upload gagal (HTTP "+xhr.status+"): "+getServerError(data)));
+    return;
+   }
 
-  if(type) status.classList.add(type);
+   if(data?.success===false||data?.status==="error"||data?.status==="failed"){
+    const detail=getServerError(data);
+    let extra="";
 
-  $("statusText").textContent = message;
-}
-
-function showScreen(screen) {
-  $("formScreen").style.display =
-    screen === "form" ? "block" : "none";
-
-  $("processingScreen").classList.toggle(
-    "show",
-    screen === "loading"
-  );
-
-  $("resultScreen").classList.toggle(
-    "show",
-    screen === "result"
-  );
-}
-
-function stopSmoothProgress() {
-  if(state.progressFrame !== null) {
-    cancelAnimationFrame(state.progressFrame);
-    state.progressFrame = null;
-  }
-}
-
-/*
-  Progress konversi:
-  1% ke 99% dalam 1,5 detik.
-  Setelah itu menunggu respons asli API di 99%.
-*/
-function startSmoothProgress(label,description) {
-  stopSmoothProgress();
-
-  const bar = $("progressBar");
-
-  bar.classList.remove("indeterminate");
-  bar.style.width = "1%";
-
-  $("progressPercent").textContent = "1%";
-  $("progressLabel").textContent = label;
-  $("processingTitle").textContent = label;
-  $("processingDescription").textContent = description;
-
-  state.progressStartedAt = performance.now();
-
-  const duration = 1500;
-
-  function animate(now) {
-    const elapsed = now - state.progressStartedAt;
-    const progress = Math.min(1,elapsed / duration);
-
-    const eased = 1 - Math.pow(1 - progress,2);
-    const percent = Math.min(99,1 + 98 * eased);
-
-    bar.style.width = percent + "%";
-    $("progressPercent").textContent =
-      Math.floor(percent) + "%";
-
-    if(progress < 1) {
-      state.progressFrame = requestAnimationFrame(animate);
-    } else {
-      state.progressFrame = null;
-      bar.style.width = "99%";
-      $("progressPercent").textContent = "99%";
-      $("progressLabel").textContent = "Almost done";
-      $("processingDescription").textContent =
-        "Menunggu hasil konversi dari server...";
+    if(/too large|exceeds server limit|post_max_size|413/i.test(detail)){
+     extra=" Server membatasi ukuran upload; kompresi dari browser tidak bisa mengubah batas tersebut.";
     }
+    if(/no files uploaded/i.test(detail)){
+     extra=" Server tidak menerima file pada request. Jika file kecil pun gagal, kemungkinan ada masalah pada endpoint atau field upload.";
+    }
+
+    reject(Error("Uploader menolak file: "+detail+extra));
+    return;
+   }
+
+   const url=extractUploadUrl(data);
+   if(!url){
+    reject(Error("URL file tidak ditemukan pada respons uploader: "+getServerError(data)));
+    return;
+   }
+
+   resolve(url);
+  };
+
+  xhr.onerror=()=>reject(Error("Koneksi uploader gagal atau CORS diblokir server."));
+  xhr.ontimeout=()=>reject(Error("Upload timeout setelah 180 detik."));
+  xhr.send(form);
+ });
+}
+
+async function convertMedia(url){
+ const endpoint=state.mode==="photo"?PHOTO_API:VIDEO_API;
+ setProgress(99,"Converting your media","API sedang mengubah media menjadi ASCII...");
+
+ const response=await fetch(endpoint+"?url="+encodeURIComponent(url));
+
+ if(!response.ok)throw Error("API konversi gagal. HTTP "+response.status);
+
+ const type=response.headers.get("Content-Type")||"";
+
+ if(type.includes("application/json")){
+  const data=await response.json();
+  throw Error(data.message||data.error||"API mengembalikan JSON, bukan file hasil konversi.");
+ }
+
+ const blob=await response.blob();
+ if(!blob.size)throw Error("API mengembalikan hasil kosong.");
+
+ setProgress(100,"Complete","Hasil konversi berhasil diterima.");
+ return blob;
+}
+
+function resultExtension(blob){
+ const t=(blob.type||"").toLowerCase();
+ if(t.includes("png"))return"png";
+ if(t.includes("jpeg"))return"jpg";
+ if(t.includes("webp"))return"webp";
+ if(t.includes("mp4"))return"mp4";
+ if(t.includes("webm"))return"webm";
+ if(t.startsWith("text/"))return"txt";
+ return state.mode==="photo"?"png":"mp4";
+}
+
+async function displayResult(blob){
+ if(!blob?.size)throw Error("Hasil konversi kosong.");
+
+ revokeResult();
+ state.resultBlob=blob;
+ state.resultUrl=URL.createObjectURL(blob);
+ state.resultName="pixelt-ascii-result."+resultExtension(blob);
+
+ const preview=$("resultPreview");
+ const type=(blob.type||"").toLowerCase();
+ preview.replaceChildren();
+
+ if(type.startsWith("image/")){
+  const img=document.createElement("img");
+  img.src=state.resultUrl;
+  img.alt="Hasil konversi ASCII";
+  preview.append(img);
+ }else if(type.startsWith("video/")){
+  const video=document.createElement("video");
+  video.src=state.resultUrl;
+  video.controls=true;
+  video.playsInline=true;
+  preview.append(video);
+ }else{
+  const text=await blob.text();
+  if(/^\s*</.test(text)&&/<(html|!doctype)/i.test(text.slice(0,300))){
+   throw Error("API mengembalikan halaman HTML, bukan hasil konversi.");
+  }
+  const pre=document.createElement("pre");
+  pre.textContent=text;
+  preview.append(pre);
+ }
+}
+
+async function startConversion(){
+ const button=$("convertButton");
+ button.disabled=true;
+ setStatus("");
+
+ try{
+  let url="";
+
+  if(state.source==="upload"){
+   validateFile(state.file);
+   showScreen("loading");
+
+   let file=state.file;
+
+   if(state.mode==="video"){
+    setProgress(1,"Preparing video","Video akan dikompres ke MP4 sebelum upload.");
+    file=await compressMp4(file);
+    setProgress(94,"Uploading compressed MP4","Mengirim hasil kompresi ke uploader.");
+   }else{
+    setProgress(1,"Uploading your file","Mengirim file gambar ke server.");
+   }
+
+   url=await uploadFile(file);
+  }else{
+   url=$("mediaUrl").value.trim();
+   if(!/^https?:\/\/\S+$/i.test(url))throw Error("Masukkan URL media yang valid.");
+   showScreen("loading");
   }
 
-  state.progressFrame = requestAnimationFrame(animate);
-}
+  const blob=await convertMedia(url);
+  await displayResult(blob);
+  showScreen("result");
 
-function finishProgress() {
-  stopSmoothProgress();
-
-  const bar = $("progressBar");
-
-  bar.classList.remove("indeterminate");
-  bar.style.width = "100%";
-
-  $("progressPercent").textContent = "100%";
-  $("progressLabel").textContent = "Complete";
-  $("processingTitle").textContent = "Conversion complete";
-  $("processingDescription").textContent =
-    "Hasil ASCII berhasil diterima.";
-}
-
-function setProgress(percent,label,description) {
-  stopSmoothProgress();
-
-  const bar = $("progressBar");
-
-  bar.classList.remove("indeterminate");
-  bar.style.width = percent + "%";
-
-  $("progressPercent").textContent =
-    Math.round(percent) + "%";
-
-  $("progressLabel").textContent = label;
-  $("processingTitle").textContent = label;
-  $("processingDescription").textContent = description;
-}
-
-function revokeResult() {
-  if(state.resultUrl) {
-    URL.revokeObjectURL(state.resultUrl);
-  }
-
-  state.resultUrl = null;
-  state.resultBlob = null;
-}
-
-function clearFile() {
-  state.file = null;
-  fileInput.value = "";
-  $("fileInfo").classList.remove("show");
-}
-
-function resetAll() {
-  stopSmoothProgress();
-  revokeResult();
-  clearFile();
-
-  $("mediaUrl").value = "";
-  $("resultPreview").replaceChildren();
-
+ }catch(e){
+  console.error(e);
   showScreen("form");
-  setStatus("");
-
-  $("progressBar").classList.remove("indeterminate");
-  $("progressBar").style.width = "0%";
-  $("progressPercent").textContent = "0%";
+  setStatus(e.message||"Terjadi kesalahan.","error");
+ }finally{
+  button.disabled=false;
+ }
 }
 
-function formatSize(bytes) {
-  return bytes < 1048576
-    ? (bytes / 1024).toFixed(0) + " KB"
-    : (bytes / 1048576).toFixed(2) + " MB";
+function downloadResult(){
+ if(!state.resultUrl)return;
+ const a=document.createElement("a");
+ a.href=state.resultUrl;
+ a.download=state.resultName;
+ document.body.append(a);
+ a.click();
+ a.remove();
 }
 
-function setMode(mode) {
-  state.mode = mode;
-  resetAll();
-
-  $("toolTitle").textContent =
-    mode === "photo" ? "Photo to ASCII" : "Video to ASCII";
-
-  $("dropTitle").textContent =
-    mode === "photo"
-      ? "Choose an image to upload"
-      : "Choose an MP4 video to upload";
-
-  $("dropDescription").textContent =
-    mode === "photo"
-      ? "JPG, PNG, WEBP · Max 100 MB"
-      : "MP4 only · Max 500 MB";
-
-  fileInput.accept =
-    mode === "photo"
-      ? ".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-      : ".mp4,video/mp4";
-
-  $("mediaUrl").placeholder =
-    mode === "photo"
-      ? "https://example.com/image.jpg"
-      : "https://example.com/video.mp4";
-
-  document.querySelectorAll("[data-mode]").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.mode === mode
-    );
-  });
-}
-
-function setSource(source) {
-  state.source = source;
-
-  $("uploadPane").classList.toggle(
-    "hidden",
-    source !== "upload"
-  );
-
-  $("urlPane").classList.toggle(
-    "hidden",
-    source !== "url"
-  );
-
-  setStatus("");
-}
-
-function getExtensionFromName(name) {
-  return String(name || "")
-    .split(".")
-    .pop()
-    .toLowerCase();
-}
-
-function validateFile(file) {
-  if(!file) {
-    throw new Error("Pilih file terlebih dahulu.");
-  }
-
-  const ext = getExtensionFromName(file.name);
-
-  const imageExtensions = [
-    "jpg","jpeg","png","webp"
-  ];
-
-  if(state.mode === "photo") {
-    if(file.size > MAX_UPLOAD_SIZE) {
-      throw new Error("Ukuran gambar maksimal 100 MB.");
-    }
-
-    const valid =
-      ["image/jpeg","image/png","image/webp"].includes(file.type) ||
-      imageExtensions.includes(ext);
-
-    if(!valid) {
-      throw new Error(
-        "Format gambar yang didukung: JPG, JPEG, PNG, dan WebP."
-      );
-    }
-  }
-
-  if(state.mode === "video") {
-    if(file.size > MAX_VIDEO_INPUT_SIZE) {
-      throw new Error(
-        "Ukuran video maksimal 500 MB."
-      );
-    }
-
-    // Uploader hanya mencantumkan MP4 sebagai format video.
-    // MOV, MKV, AVI, WebM, dan format lain akan ditolak server.
-    const valid =
-      ext === "mp4" &&
-      (
-        file.type === "video/mp4" ||
-        file.type === "" ||
-        file.type === "application/mp4"
-      );
-
-    if(!valid) {
-      throw new Error(
-        "Video upload hanya menerima MP4. Format MOV, MKV, AVI, dan WebM belum didukung uploader."
-      );
-    }
-  }
-}
-
-function selectFile(file) {
-  try {
-    validateFile(file);
-
-    state.file = file;
-
-    $("fileName").textContent = file.name;
-    $("fileSize").textContent = formatSize(file.size);
-    $("fileInfo").classList.add("show");
-
-    setStatus("File siap diproses.","success");
-
-  } catch(error) {
-    clearFile();
-    setStatus(error.message,"error");
-  }
-}
-
-/*
-  Membaca URL dari beberapa kemungkinan struktur respons uploader.
-*/
-function extractUploadUrl(data) {
-  const candidates = [
-    data?.files?.[0]?.url,
-    data?.files?.[0]?.link,
-    data?.files?.[0]?.download_url,
-    data?.files?.[0]?.downloadUrl,
-    data?.files?.[0]?.src,
-    data?.data?.files?.[0]?.url,
-    data?.data?.files?.[0]?.link,
-    data?.data?.url,
-    data?.data?.link,
-    data?.file?.url,
-    data?.result?.url,
-    data?.url,
-    data?.link
-  ];
-
-  for(const value of candidates) {
-    if(typeof value !== "string") continue;
-
-    try {
-      const parsed = new URL(value);
-
-      if(
-        parsed.protocol === "https:" ||
-        parsed.protocol === "http:"
-      ) {
-        return parsed.href;
-      }
-    } catch {}
-  }
-
-  return null;
-}
-
-function getServerError(data) {
-  const candidates = [
-    data?.errors?.[0]?.error,
-    data?.errors?.[0]?.message,
-    data?.message,
-    data?.error,
-    data?.msg,
-    data?.detail,
-    data?.reason,
-    data?.data?.message,
-    data?.data?.error,
-    data?.data?.msg
-  ];
-
-  for(const value of candidates) {
-    if(typeof value === "string" && value.trim()) {
-      return value;
-    }
-
-    if(value && typeof value === "object") {
-      try {
-        return JSON.stringify(value);
-      } catch {}
-    }
-  }
-
-  if(data && typeof data === "object") {
-    try {
-      return JSON.stringify(data).slice(0,500);
-    } catch {}
-  }
-
-  return "Server tidak memberikan keterangan penolakan.";
-}
-
-// Upload file asli tanpa mengubah formatnya.
-function uploadFile(file) {
-  return new Promise((resolve,reject) => {
-    const xhr = new XMLHttpRequest();
-    const formData = new FormData();
-
-    formData.append("files[]",file,file.name);
-
-    xhr.open("POST",UPLOAD_API,true);
-    xhr.timeout = 120000;
-
-    xhr.upload.onprogress = event => {
-      if(event.lengthComputable) {
-        const percent = (event.loaded / event.total) * 100;
-
-        setProgress(
-          percent,
-          "Uploading your file",
-          "Mengirim file asli ke server uploader..."
-        );
-      }
-    };
-
-    xhr.onload = () => {
-      let data;
-
-      try {
-        data = JSON.parse(xhr.responseText);
-      } catch {
-        const responseText =
-          (xhr.responseText || "").slice(0,250);
-
-        reject(new Error(
-          "Respons uploader bukan JSON. HTTP " +
-          xhr.status +
-          (responseText ? " — " + responseText : "")
-        ));
-
-        return;
-      }
-
-      if(xhr.status < 200 || xhr.status >= 300) {
-        let message = getServerError(data);
-
-        if(xhr.status === 413) {
-          message =
-            "File terlalu besar untuk batas server uploader. " +
-            message;
-        } else if(xhr.status === 415) {
-          message =
-            "Format file tidak didukung server uploader. " +
-            message;
-        } else if(xhr.status === 429) {
-          message =
-            "Server sedang membatasi upload. Coba lagi nanti. " +
-            message;
-        }
-
-        reject(new Error(
-          "Upload gagal (HTTP " +
-          xhr.status +
-          "): " +
-          message
-        ));
-
-        return;
-      }
-
-      const failed =
-        data?.success === false ||
-        data?.status === "error" ||
-        data?.status === "failed";
-
-      if(failed) {
-        console.error("Uploader menolak file:",data);
-
-        reject(new Error(
-          "Uploader menolak file: " + getServerError(data)
-        ));
-
-        return;
-      }
-
-      const url = extractUploadUrl(data);
-
-      if(!url) {
-        console.error("Respons uploader:",data);
-
-        reject(new Error(
-          "URL file tidak ditemukan. Respons: " +
-          getServerError(data)
-        ));
-
-        return;
-      }
-
-      resolve(url);
-    };
-
-    xhr.onerror = () => {
-      reject(new Error(
-        "Koneksi uploader gagal atau CORS diblokir oleh server."
-      ));
-    };
-
-    xhr.ontimeout = () => {
-      reject(new Error("Upload timeout setelah 120 detik."));
-    };
-
-    xhr.onabort = () => {
-      reject(new Error("Upload dibatalkan."));
-    };
-
-    xhr.send(formData);
-  });
-}
-
-/*
-  Progress konversi 1-99 bergerak cepat.
-  Progress tetap 99% sampai API mengembalikan hasil.
-*/
-async function convertMedia(url) {
-  const endpoint =
-    state.mode === "photo" ? PHOTO_API : VIDEO_API;
-
-  const apiUrl =
-    endpoint + "?url=" + encodeURIComponent(url);
-
-  startSmoothProgress(
-    "Converting your media",
-    "API sedang mengubah media menjadi ASCII..."
-  );
-
-  try {
-    const response = await fetch(apiUrl);
-
-    if(!response.ok) {
-      throw new Error(
-        "API konversi gagal. HTTP " + response.status
-      );
-    }
-
-    const contentType =
-      response.headers.get("Content-Type") || "";
-
-    if(contentType.includes("application/json")) {
-      const data = await response.json();
-
-      console.error("Respons API konversi:",data);
-
-      throw new Error(
-        data.message ||
-        data.error ||
-        "API mengembalikan JSON, bukan file hasil konversi."
-      );
-    }
-
-    const blob = await response.blob();
-
-    if(!blob.size) {
-      throw new Error("API mengembalikan hasil kosong.");
-    }
-
-    finishProgress();
-
-    return blob;
-
-  } catch(error) {
-    stopSmoothProgress();
-    throw error;
-  }
-}
-
-function getExtension(blob) {
-  const type = (blob.type || "").toLowerCase();
-
-  if(type.includes("png")) return "png";
-  if(type.includes("jpeg")) return "jpg";
-  if(type.includes("webp")) return "webp";
-  if(type.includes("mp4")) return "mp4";
-  if(type.includes("webm")) return "webm";
-  if(type.startsWith("text/")) return "txt";
-
-  return state.mode === "photo" ? "png" : "mp4";
-}
-
-async function displayResult(blob) {
-  if(!blob || !blob.size) {
-    throw new Error("Hasil konversi kosong.");
-  }
-
-  revokeResult();
-
-  state.resultBlob = blob;
-  state.resultUrl = URL.createObjectURL(blob);
-
-  state.resultName =
-    "pixelt-ascii-result." + getExtension(blob);
-
-  const type = (blob.type || "").toLowerCase();
-  const preview = $("resultPreview");
-
-  preview.replaceChildren();
-
-  if(type.startsWith("image/")) {
-    const image = document.createElement("img");
-
-    image.src = state.resultUrl;
-    image.alt = "Hasil konversi ASCII";
-
-    preview.appendChild(image);
-
-  } else if(type.startsWith("video/")) {
-    const video = document.createElement("video");
-
-    video.src = state.resultUrl;
-    video.controls = true;
-    video.playsInline = true;
-
-    preview.appendChild(video);
-
-  } else {
-    const text = await blob.text();
-
-    if(
-      /^\s*</.test(text) &&
-      /<(html|!doctype)/i.test(text.slice(0,300))
-    ) {
-      throw new Error(
-        "API mengembalikan halaman HTML, bukan hasil konversi."
-      );
-    }
-
-    const pre = document.createElement("pre");
-
-    pre.textContent = text;
-    preview.appendChild(pre);
-  }
-}
-
-async function startConversion() {
-  const button = $("convertButton");
-
-  button.disabled = true;
-  setStatus("");
-
-  try {
-    let url = "";
-
-    if(state.source === "upload") {
-      validateFile(state.file);
-
-      showScreen("loading");
-
-      // File dikirim dalam format aslinya.
-      // Tidak ada konversi MP4 ke WebM.
-      setProgress(
-        0,
-        "Uploading your file",
-        "Mengirim file ke server uploader..."
-      );
-
-      url = await uploadFile(state.file);
-
-    } else {
-      url = $("mediaUrl").value.trim();
-
-      if(!/^https?:\/\/\S+$/i.test(url)) {
-        throw new Error("Masukkan URL media yang valid.");
-      }
-
-      showScreen("loading");
-    }
-
-    const blob = await convertMedia(url);
-
-    await displayResult(blob);
-
-    showScreen("result");
-
-  } catch(error) {
-    console.error(error);
-
-    stopSmoothProgress();
-    showScreen("form");
-
-    setStatus(
-      error.message || "Terjadi kesalahan.",
-      "error"
-    );
-
-  } finally {
-    button.disabled = false;
-  }
-}
-
-function downloadResult() {
-  if(!state.resultUrl) return;
-
-  const link = document.createElement("a");
-
-  link.href = state.resultUrl;
-  link.download = state.resultName;
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-}
-
-// EVENT LISTENERS
-
-document.querySelectorAll("[data-mode]").forEach(button => {
-  button.addEventListener("click",() => {
-    setMode(button.dataset.mode);
-  });
+/* Event listeners */
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+document.querySelectorAll("[data-source]").forEach(b=>b.addEventListener("click",()=>setSource(b.dataset.source)));
+$("browseButton").addEventListener("click",()=>fileInput.click());
+fileInput.addEventListener("change",e=>{if(e.target.files?.[0])selectFile(e.target.files[0])});
+$("removeFile").addEventListener("click",()=>{clearFile();setStatus("")});
+
+const dz=$("dropzone");
+["dragenter","dragover"].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add("drag")}));
+["dragleave","drop"].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove("drag")}));
+dz.addEventListener("drop",e=>{const f=e.dataTransfer?.files?.[0];if(f)selectFile(f)});
+
+$("convertButton").addEventListener("click",startConversion);
+$("downloadButton").addEventListener("click",downloadResult);
+$("resetButton").addEventListener("click",resetAll);
+
+$("themeButton").addEventListener("click",()=>{
+ const root=document.documentElement;
+ root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+ document.querySelector('meta[name="theme-color"]').content=root.dataset.theme==="dark"?"#101010":"#f5f5f5";
 });
 
-document.querySelectorAll("[data-source]").forEach(button => {
-  button.addEventListener("click",() => {
-    setSource(button.dataset.source);
-  });
-});
-
-$("browseButton").addEventListener("click",() => {
-  fileInput.click();
-});
-
-fileInput.addEventListener("change",event => {
-  const file = event.target.files?.[0];
-
-  if(file) selectFile(file);
-});
-
-$("removeFile").addEventListener("click",() => {
-  clearFile();
-  setStatus("");
-});
-
-const dropzone = $("dropzone");
-
-["dragenter","dragover"].forEach(name => {
-  dropzone.addEventListener(name,event => {
-    event.preventDefault();
-    dropzone.classList.add("drag");
-  });
-});
-
-["dragleave","drop"].forEach(name => {
-  dropzone.addEventListener(name,event => {
-    event.preventDefault();
-    dropzone.classList.remove("drag");
-  });
-});
-
-dropzone.addEventListener("drop",event => {
-  const file = event.dataTransfer?.files?.[0];
-
-  if(file) selectFile(file);
-});
-
-$("convertButton").addEventListener(
-  "click",
-  startConversion
-);
-
-$("downloadButton").addEventListener(
-  "click",
-  downloadResult
-);
-
-$("resetButton").addEventListener(
-  "click",
-  resetAll
-);
-
-// THEME TOGGLE
-
-$("themeButton").addEventListener("click",() => {
-  const root = document.documentElement;
-
-  root.dataset.theme =
-    root.dataset.theme === "dark" ? "light" : "dark";
-
-  document.querySelector(
-    'meta[name="theme-color"]'
-  ).content =
-    root.dataset.theme === "dark"
-      ? "#101010"
-      : "#f5f5f5";
-});
-
-window.addEventListener("beforeunload",() => {
-  stopSmoothProgress();
-  revokeResult();
-});
-
-})();
+window.addEventListener("beforeunload",revokeResult);
 </script>
 </body>
 </html>
